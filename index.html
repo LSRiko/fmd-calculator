@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Mow Deal Credit Amount Calculator</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f8ee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+  }
+  .calculator {
+    background: #ffffff;
+    border: 2px solid #2e7d32;
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+  }
+  h1 {
+    color: #2e7d32;
+    font-size: 22px;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+  label {
+    display: block;
+    color: #1b5e20;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  .field {
+    margin-bottom: 18px;
+  }
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #a5d6a7;
+    border-radius: 6px;
+    font-size: 15px;
+    background: #f9fdf8;
+    color: #1b5e20;
+  }
+  input[type="number"]:focus,
+  select:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+  }
+  button {
+    width: 100%;
+    background: #2e7d32;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: background 0.2s;
+  }
+  button:hover {
+    background: #256428;
+  }
+  .result-box {
+    margin-top: 22px;
+    background: #e8f5e9;
+    border: 2px solid #2e7d32;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .result-box .label {
+    color: #1b5e20;
+    font-size: 13px;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+  .result-box .amount {
+    color: #2e7d32;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  .error {
+    color: #c62828;
+    font-size: 13px;
+    margin-top: -12px;
+    margin-bottom: 14px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <h1>First Mow Deal Credit Amount Calculator</h1>
+
+  <div class="field">
+    <label for="mowingPrice">Lawn Mowing Price ($)</label>
+    <input type="number" id="mowingPrice" step="0.01" min="0" placeholder="e.g. 45.00">
+  </div>
+
+  <div class="field">
+    <label for="trustSafetyFee">Trust &amp; Safety Fee ($)</label>
+    <input type="number" id="trustSafetyFee" step="0.01" min="0" placeholder="e.g. 2.99">
+  </div>
+
+  <div class="field">
+    <label for="firstMowDeal">First Mow Deal</label>
+    <select id="firstMowDeal">
+      <option value="19.00">$19.00</option>
+      <option value="19.99">$19.99</option>
+    </select>
+  </div>
+
+  <div class="error" id="errorMsg">Please enter valid numbers for all fields.</div>
+
+  <button onclick="calculateCredit()">Calculate Credit Amount</button>
+
+  <div class="result-box">
+    <div class="label">Credit Amount</div>
+    <div class="amount" id="creditResult">$0.00</div>
+  </div>
+</div>
+
+<script>
+function calculateCredit() {
+  const mowingPrice = parseFloat(document.getElementById('mowingPrice').value);
+  const trustSafetyFee = parseFloat(document.getElementById('trustSafetyFee').value);
+  const firstMowDeal = parseFloat(document.getElementById('firstMowDeal').value);
+  const errorMsg = document.getElementById('errorMsg');
+  const resultEl = document.getElementById('creditResult');
+
+  if (isNaN(mowingPrice) || isNaN(trustSafetyFee)) {
+    errorMsg.style.display = 'block';
+    resultEl.textContent = '$0.00';
+    return;
+  }
+
+  errorMsg.style.display = 'none';
+
+  const credit = (mowingPrice + trustSafetyFee) - firstMowDeal;
+  resultEl.textContent = '$' + credit.toFixed(2);
+}
+</script>
+
+</body>
+</html>
